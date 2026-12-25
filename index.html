@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CDBL v3.0</title>
+<style>
+  :root {
+    --bg-main: #0d0e12;
+    --bg-card: #15171e;
+    --bg-card-hover: #1b1e27;
+    --border-color: #252834;
+    --accent-gold: #eab308;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    line-height: 1.5;
+  }
+
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  /* Top Navbar */
+  .navbar {
+    background: rgba(13, 14, 18, 0.95);
+    border-bottom: 1px solid var(--border-color);
+    padding: 0.9rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+
+  .nav-left {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 800;
+    font-size: 1.25rem;
+    color: var(--accent-gold);
+    letter-spacing: 0.02em;
+  }
+
+  .brand-tag {
+    background: rgba(234, 179, 8, 0.14);
+    border: 1px solid rgba(234, 179, 8, 0.35);
+    color: var(--accent-gold);
+    font-size: 0.72rem;
+    padding: 0.12rem 0.45rem;
+    border-radius: 5px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 1.4rem;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+  }
+
+  .nav-links a:hover {
+    color: var(--text-primary);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.55rem 1.15rem;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    border: 1px solid transparent;
+    cursor: default;
+  }
+
+  .btn-gold {
+    background: var(--accent-gold);
+    color: #0b0c0e;
+  }
+
+  .btn-dark {
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border-color: var(--border-color);
+  }
+
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  /* Hero Section */
+  .hero {
+    padding: 4.5rem 0 3.5rem;
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  .hero-title {
+    font-size: 3.15rem;
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.15rem;
+  }
+
+  .hero-title span {
+    color: var(--accent-gold);
+  }
+
+  .hero-subtitle {
+    color: var(--text-secondary);
+    font-size: 1.02rem;
+    max-width: 500px;
+    margin-bottom: 1.8rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 0.85rem;
+    margin-bottom: 1.65rem;
+  }
+
+  .hero-actions .btn {
+    padding: 0.72rem 1.35rem;
+    font-size: 0.94rem;
+  }
+
+  .hero-checks {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem 1.2rem;
+    max-width: 430px;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+  }
+
+  .hero-checks div {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .check-icon {
+    color: var(--accent-gold);
+    font-weight: 700;
+  }
+
+  /* Hero Showcase Image Card */
+  .hero-preview {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 1rem;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+  }
+
+  .hero-preview img {
+    width: 100%;
+    height: 245px;
+    object-fit: cover;
+    border-radius: 9px;
+    border: 1px solid var(--border-color);
+    display: block;
+    margin-bottom: 0.8rem;
+  }
+
+  .preview-caption {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.7rem;
+  }
+
+  .tag-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .tag-pill {
+    padding: 0.3rem 0.68rem;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    background: #101116;
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+  }
+
+  .tag-pill.active {
+    background: var(--accent-gold);
+    color: #0d0e12;
+    border-color: var(--accent-gold);
+  }
+
+  /* Stats Row */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    padding: 2.2rem 0;
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 3.75rem;
+  }
+
+  .stat-box h3 {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    line-height: 1.15;
+  }
+
+  .stat-box p {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-top: 0.25rem;
+  }
+
+  /* Feature Cards Grid */
+  .features-section {
+    margin-bottom: 4.5rem;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 1.75rem;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .section-title {
+    font-size: 1.7rem;
+    font-weight: 800;
+  }
+
+  .section-subtitle {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-top: 0.2rem;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  .feature-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .feature-card:hover {
+    border-color: var(--accent-gold);
+    transform: translateY(-2px);
+  }
+
+  .card-image-wrap {
+    position: relative;
+    background: #0b0c0f;
+    border-bottom: 1px solid var(--border-color);
+    height: 245px;
+    overflow: hidden;
+  }
+
+  .card-image-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top left;
+    display: block;
+  }
+
+  .card-badge {
+    position: absolute;
+    top: 0.85rem;
+    right: 0.85rem;
+    background: rgba(13, 14, 18, 0.86);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: var(--accent-gold);
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 0.24rem 0.65rem;
+    border-radius: 999px;
+  }
+
+  .card-body {
+    padding: 1.25rem 1.35rem 1.4rem;
+  }
+
+  .card-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.55rem;
+  }
+
+  .card-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .card-tag {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--accent-gold);
+    background: rgba(234, 179, 8, 0.12);
+    border: 1px solid rgba(234, 179, 8, 0.3);
+    padding: 0.18rem 0.55rem;
+    border-radius: 6px;
+  }
+
+  .card-desc {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    line-height: 1.55;
+  }
+
+  footer {
+    border-top: 1px solid var(--border-color);
+    padding: 2rem 0;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  @media (max-width: 900px) {
+    .hero, .features-grid {
+      grid-template-columns: 1fr;
+    }
+    .stats-row {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <div class="nav-left">
+      <div class="brand">
+        <span>CDBL</span>
+        <span class="brand-tag">v3.0</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#features">Skies</a>
+        <a href="#features">Dark Textures</a>
+        <a href="#features">Roblox Extensions</a>
+        <a href="#features">Settings</a>
+      </nav>
+    </div>
+    <div>
+      <!-- Replace # with your download link -->
+      <span class="btn btn-gold">&#8595; Download</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div>
+        <h1 class="hero-title">
+          Replace <span>skies, textures, mods</span> and settings in Roblox.
+        </h1>
+        <p class="hero-subtitle">
+          CDBL v3.0 is a desktop utility that lets you apply custom skyboxes, install dark performance textures, manage Roblox bootstrappers, and tweak client performance settings.
+        </p>
+        <div class="hero-actions">
+          <!-- Replace # with your download link -->
+          <span class="btn btn-gold">&#8595; Download CDBL v3.0</span>
+          <a href="#features" class="btn btn-dark">Browse Tabs</a>
+        </div>
+        <div class="hero-checks">
+          <div><span class="check-icon">&#10003;</span> Custom Skyboxes</div>
+          <div><span class="check-icon">&#10003;</span> Dark Textures &amp; Fonts</div>
+          <div><span class="check-icon">&#10003;</span> Roblox Extensions</div>
+          <div><span class="check-icon">&#10003;</span> Performance Settings</div>
+        </div>
+      </div>
+
+      <div class="hero-preview">
+        <img src="https://raw.githubusercontent.com/alexyzm82-lang/Textures_plan_yah/main/image.png" alt="CDBL Skies Tab Preview">
+        <p class="preview-caption">CDBL v3.0 Skies tab preview with custom skybox presets.</p>
+        <div class="tag-pills">
+          <span class="tag-pill active">AuroraNight</span>
+          <span class="tag-pill">AzureBox</span>
+          <span class="tag-pill">Beautiful blue gl4w</span>
+          <span class="tag-pill">Black White &amp; Red</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <section class="stats-row">
+      <div class="stat-box">
+        <h3>v3.0</h3>
+        <p>latest CDBL release</p>
+      </div>
+      <div class="stat-box">
+        <h3>4 Tabs</h3>
+        <p>core customization modules</p>
+      </div>
+      <div class="stat-box">
+        <h3>6 Mods</h3>
+        <p>supported Roblox bootstrappers</p>
+      </div>
+      <div class="stat-box">
+        <h3>FPS Boost</h3>
+        <p>dark textures &amp; cap controls</p>
+      </div>
+    </section>
+
+    <!-- Features Grid with GitHub Raw Images -->
+    <section class="features-section" id="features">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">CDBL Features</h2>
+          <p class="section-subtitle">4 core tabs included in CDBL v3.0.</p>
+        </div>
+        <span class="btn btn-dark">All Features</span>
+      </div>
+
+      <div class="features-grid">
+        <!-- Card 1: Skies Tab -->
+        <article class="feature-card">
+          <div class="card-image-wrap">
+            <img src="https://raw.githubusercontent.com/alexyzm82-lang/Textures_plan_yah/main/image.png" alt="Skies Tab">
+            <span class="card-badge">Skies Tab</span>
+          </div>
+          <div class="card-body">
+            <div class="card-title-row">
+              <h3 class="card-title">Skies</h3>
+              <span class="card-tag">Skyboxes</span>
+            </div>
+            <p class="card-desc">
+              Applies custom skyboxes to Roblox, letting you swap out the default sky with packs like AuroraNight, AzureBox, Beautiful blue gl4w, and Black White &amp; Red.
+            </p>
+          </div>
+        </article>
+
+        <!-- Card 2: Dark Textures Tab -->
+        <article class="feature-card">
+          <div class="card-image-wrap">
+            <img src="https://raw.githubusercontent.com/alexyzm82-lang/Textures_plan_yah/main/image-2.png" alt="Dark Textures Tab">
+            <span class="card-badge">Textures &amp; Fonts</span>
+          </div>
+          <div class="card-body">
+            <div class="card-title-row">
+              <h3 class="card-title">Dark Textures</h3>
+              <span class="card-tag">Textures</span>
+            </div>
+            <p class="card-desc">
+              Applies dark textures to Roblox by replacing default surface textures with dark performance textures, alongside custom .ttf font options.
+            </p>
+          </div>
+        </article>
+
+        <!-- Card 3: Roblox Extensions Tab -->
+        <article class="feature-card">
+          <div class="card-image-wrap">
+            <img src="https://raw.githubusercontent.com/alexyzm82-lang/Textures_plan_yah/main/image-3.png" alt="Roblox Extensions Tab">
+            <span class="card-badge">Extensions</span>
+          </div>
+          <div class="card-body">
+            <div class="card-title-row">
+              <h3 class="card-title">Roblox Extensions</h3>
+              <span class="card-tag">Mods &amp; Bootstrappers</span>
+            </div>
+            <p class="card-desc">
+              Lists all the Roblox mods and custom bootstrappers in one place—including Bloxstrap, Fishstrap, Froststrap, Voidstrap, Plexity, and Fleasion.
+            </p>
+          </div>
+        </article>
+
+        <!-- Card 4: Settings Tab -->
+        <article class="feature-card">
+          <div class="card-image-wrap">
+            <img src="https://raw.githubusercontent.com/alexyzm82-lang/Textures_plan_yah/main/image-4.png" alt="Settings Tab">
+            <span class="card-badge">Settings</span>
+          </div>
+          <div class="card-body">
+            <div class="card-title-row">
+              <h3 class="card-title">Settings</h3>
+              <span class="card-tag">Performance</span>
+            </div>
+            <p class="card-desc">
+              Lets you customise performance and client options on regular Roblox, including FPS Cap, Graphics level (1-20), Sensitivity, and Volume (1-10).
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <div><strong>CDBL v3.0</strong> &mdash; Roblox Customization Utility</div>
+    <div>Images hosted via GitHub</div>
+  </footer>
+
+</body>
+</html>
